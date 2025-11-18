@@ -1,0 +1,4 @@
+gurobipy
+nextmv
+plotly
+pandas
