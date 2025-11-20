@@ -27,6 +27,10 @@ options = manifest.extract_options()
 with open("inputs/diet_data.json", "r") as f:
     data = json.load(f)
 
+## MODIFIED - override max sodium and min protein from the options
+data["categories"]["sodium"]["max"] = options.max_sodium
+data["categories"]["protein"]["min"] = options.min_protein
+
 # Extract categories and nutrition limits
 categories = list(data["categories"].keys())
 minNutrition = {}
@@ -90,9 +94,6 @@ def printSolution(filename="solution.txt", append=False):
             print("No solution")
             f.write(message)
 
-
-if options.limit_dairy:
-    m.addConstr(buy.sum(["milk", "ice cream"]) <= options.dairy_level, "limit_dairy")
 
 # Solve
 m.optimize()

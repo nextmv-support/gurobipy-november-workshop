@@ -22,17 +22,17 @@ configuration:
         assets: assets.json
   options:
       items:
-        - name: limit_dairy
-          option_type: bool
-          default: false
-          required: false
-          ui:
-            control_type: toggle
-            display_name: Limit Dairy Products
-        - name: dairy_level
+        - name: max_sodium
           option_type: int
-          default: 10
+          default: 1779
           required: false
           ui:
             control_type: input
-            display_name: Dairy Limit Amount
+            display_name: Max Sodium Level
+        - name: min_protein
+          option_type: int
+          default: 91
+          required: false
+          ui:
+            control_type: input
+            display_name: Min Protein Level

@@ -1,4 +1,5 @@
 gurobipy
-nextmv
-plotly
+plotly==6.1.1
+kaleido
 pandas
+nextmv
